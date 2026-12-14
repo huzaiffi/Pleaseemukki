@@ -1,0 +1,1660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210e16">
+
+<title>It's Not The Same Without You | Muskaan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #190b11;
+  --wine: #5d2639;
+  --rose: #c17b87;
+  --cream: #fff0df;
+  --text: #f7e9df;
+  --muted: #ddc1bd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, #552337 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 85%, #3b192a 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Background atmosphere */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg,
+      rgba(255,255,255,.025),
+      transparent 40%,
+      rgba(193,123,135,.04));
+  z-index: 0;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  color: #d58a9a;
+  opacity: .4;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Main layout */
+
+.container {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  width: 100%;
+  max-width: 620px;
+  min-height: 680px;
+  background:
+    linear-gradient(145deg,
+      rgba(91,37,56,.94),
+      rgba(36,16,26,.97));
+  border: 1px solid rgba(222,160,167,.25);
+  border-radius: 24px;
+  padding: 48px 42px 30px;
+  box-shadow:
+    0 25px 90px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.07);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative glow */
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(193,123,135,.09);
+  filter: blur(65px);
+  top: -120px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(193,123,135,.06);
+  filter: blur(60px);
+  bottom: -100px;
+  left: -90px;
+  pointer-events: none;
+}
+
+/* Progress */
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,.12);
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 12.5%;
+  background: linear-gradient(90deg,#b36c7d,#f0b5b7);
+  transition: width .5s ease;
+}
+
+/* Slides */
+
+.slides-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn .65s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typography */
+
+.eyebrow {
+  color: #e3a5aa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 65px);
+  line-height: 1.13;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: clamp(31px, 6vw, 43px);
+  line-height: 1.25;
+  margin-bottom: 25px;
+}
+
+h1 em, h2 em {
+  color: #e4a0a8;
+  font-weight: 500;
+}
+
+p {
+  color: #f0deda;
+  font-size: 15px;
+  line-height: 2;
+  max-width: 455px;
+  margin: 0 auto 17px;
+}
+
+.accent {
+  color: #f0b0b6;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.script {
+  font-family: 'Caveat', cursive;
+  color: #e6a0aa;
+  font-size: 30px;
+  margin-top: 25px;
+}
+
+.ornament {
+  color: #d88d9a;
+  font-size: 36px;
+  margin-bottom: 23px;
+}
+
+.small-note {
+  color: #d5aaa9;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+/* Final slide */
+
+.big-heart {
+  font-size: 58px;
+  margin-bottom: 24px;
+  animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.12); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+}
+
+/* Navigation */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 35px;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  background: #a95368;
+  color: white;
+  padding: 13px 20px;
+  min-width: 120px;
+  border-radius: 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,.13);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-btn:hover {
+  background: #c47483;
+  transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.counter {
+  color: #e5b8b7;
+  font-size: 11px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  transition: .3s;
+}
+
+.dot.active {
+  background: #e5a0aa;
+  transform: scale(1.5);
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  color: #c89a9e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile */
+
+@media(max-width: 500px) {
+  .container {
+    padding: 13px;
+    align-items: center;
+  }
+
+  .card {
+    min-height: 690px;
+    padding: 45px 23px 25px;
+    border-radius: 20px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .nav-btn {
+    min-width: 102px;
+    padding: 12px 12px;
+    font-size: 11px;
+  }
+
+  .navigation {
+    gap: 5px;
+  }
+
+  .footer {
+    font-size: 9px;
+  }
+}
+
+@media(max-height: 720px) {
+  .container {
+    align-items: flex-start;
+  }
+
+  .card {
+    min-height: 650px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient"></div>
+
+<main class="container">
+
+  <div class="card">
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="slides-area">
+
+      <!-- SLIDE 1 -->
+      <section class="slide active">
+
+        <div class="eyebrow">A letter I wish I could say aloud</div>
+
+        <div class="ornament">♡</div>
+
+        <h1>It's not the same<br><em>without you.</em></h1>
+
+        <p>
+          Muskaan, I don't really know where to begin.
+          There are so many things I've wanted to tell you,
+          so many thoughts I've kept to myself.
+        </p>
+
+        <p>
+          But if there's one thing I want you to understand,
+          it's that your absence has made me realise
+          just how much your presence means to me.
+        </p>
+
+        <div class="script">This one's from my heart. ♡</div>
+
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide">
+
+        <div class="eyebrow">Twenty days of silence</div>
+
+        <div class="ornament">✧</div>
+
+        <h2>Everything feels a little <em>different.</em></h2>
+
+        <p>
+          It's strange how someone can become such a
+          natural part of your everyday life, and then
+          suddenly, there's this silence.
+        </p>
+
+        <p>
+          Twenty days without properly talking to you.
+          Twenty days of wanting to tell you things
+          and not knowing whether I should.
+        </p>
+
+        <p>
+          I never imagined that a silence between us
+          could feel this heavy.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide">
+
+        <div class="eyebrow">The little things</div>
+
+        <div class="ornament">♡</div>
+
+        <h2>I miss the things I once took for <em>granted.</em></h2>
+
+        <p>
+          I miss your messages, our random conversations,
+          the silly things we'd talk about, and those
+          moments when even an ordinary day felt special
+          simply because you were part of it.
+        </p>
+
+        <p>
+          I miss having you as the person I naturally
+          wanted to share everything with.
+        </p>
+
+        <p>
+          It's funny how the smallest things can become
+          the biggest things when they're missing.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide">
+
+        <div class="eyebrow">Something I've realised</div>
+
+        <div class="ornament">✧</div>
+
+        <h2>I don't just miss having a girlfriend. <em>I miss you.</em></h2>
+
+        <p>
+          I miss Muskaan. Your personality, your presence,
+          your way of making ordinary moments feel different.
+        </p>
+
+        <p>
+          I don't just miss having someone to talk to.
+          I miss the particular person I wanted to talk to.
+        </p>
+
+        <p>
+          And that's something I don't think I can
+          explain with a simple "I miss you."
+        </p>
+
+        <div class="script">It's you I've been missing. ♡</div>
+
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide">
+
+        <div class="eyebrow">If I could turn back time</div>
+
+        <div class="ornament">♡</div>
+
+        <h2>I wish I had understood things <em>sooner.</em></h2>
+
+        <p>
+          I keep thinking about the things I could have
+          handled differently, the moments when I should
+          have been more mature, and the times when I
+          should have understood you better.
+        </p>
+
+        <p>
+          I wish I hadn't allowed repeated issues
+          to create this distance between us.
+        </p>
+
+        <p>
+          I can't change what happened, but I don't want
+          to keep repeating the same mistakes either.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section class="slide">
+
+        <div class="eyebrow">I'm not going to pretend otherwise</div>
+
+        <div class="ornament">✧</div>
+
+        <h2>I still <em>want you.</em></h2>
+
+        <p>
+          I want you back in my life, Muskaan.
+          Not because I'm uncomfortable with being alone,
+          but because I genuinely want to share my life
+          with you.
+        </p>
+
+        <p>
+          I still want our conversations, our little moments,
+          our laughter, our plans and all those ordinary
+          things that made us feel like us.
+        </p>
+
+        <p>
+          I haven't stopped caring about what we have.
+          And I haven't stopped hoping for us.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 7 -->
+      <section class="slide">
+
+        <div class="eyebrow">What I hope for</div>
+
+        <div class="ornament">♡</div>
+
+        <h2>I'd love another chance at <em>us.</em></h2>
+
+        <p>
+          I don't want to simply go back to how things were.
+          I want us to build something better than before.
+        </p>
+
+        <p>
+          More understanding. More patience.
+          More maturity. More effort from my side.
+        </p>
+
+        <p>
+          I want to show you through my actions that
+          the things I've realised aren't just temporary
+          feelings brought on by missing you.
+        </p>
+
+        <p>
+          I know rebuilding things takes two people,
+          and I respect your feelings and your pace.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 8 -->
+      <section class="slide">
+
+        <div class="eyebrow">If there's still a little room for me</div>
+
+        <div class="big-heart">❤️</div>
+
+        <h2>I want you back, <em>Muskaan.</em></h2>
+
+        <p>
+          I miss you more than I can properly put into words.
+          I miss us, and I miss the connection we shared.
+        </p>
+
+        <p>
+          I'm sorry for the part I played in bringing
+          us here. I wish things had been different.
+        </p>
+
+        <p>
+          But if your heart still has room for me,
+          I'd genuinely love for us to find our way
+          back to each other.
+        </p>
+
+        <p class="accent">
+          I want you back, and I hope we can start again.
+        </p>
+
+        <div class="script">
+          Not a perfect beginning. Just a sincere one. ♡
+        </div>
+
+        <div class="small-note">
+          WITH LOVE, HUZ AIF
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- NAVIGATION: ALWAYS VISIBLE -->
+    <div class="dots" id="dots"></div>
+
+    <div class="navigation">
+
+      <button class="nav-btn" id="prev" onclick="changeSlide(-1)">
+        ← Previous
+      </button>
+
+      <span class="counter" id="counter">01 / 08</span>
+
+      <button class="nav-btn" id="next" onclick="changeSlide(1)">
+        Continue →
+      </button>
+
+    </div>
+
+    <div class="footer">
+      A LITTLE PIECE OF MY HEART · FOR MUSKAAN
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+const previousButton = document.getElementById('prev');
+const nextButton = document.getElementById('next');
+const dotsContainer = document.getElementById('dots');
+
+// Generate slide indicators
+
+for (let i = 0; i < totalSlides; i++) {
+
+  const dot = document.createElement('span');
+
+  dot.className = 'dot';
+
+  dotsContainer.appendChild(dot);
+
+}
+
+// Display current slide
+
+function updateSlide() {
+
+  slides.forEach((slide, index) => {
+
+    slide.classList.toggle(
+      'active',
+      index === currentSlide
+    );
+
+  });
+
+  [...dotsContainer.children].forEach((dot, index) => {
+
+    dot.classList.toggle(
+      'active',
+      index === currentSlide
+    );
+
+  });
+
+  progress.style.width =
+    ((currentSlide + 1) / totalSlides * 100) + '%';
+
+  counter.textContent =
+    String(currentSlide + 1).padStart(2, '0') +
+    ' / ' +
+    String(totalSlides).padStart(2, '0');
+
+  previousButton.disabled = currentSlide === 0;
+
+  nextButton.textContent =
+    currentSlide === totalSlides - 1
+      ? 'Read again ↺'
+      : 'Continue →';
+
+}
+
+// Navigate between slides
+
+function changeSlide(direction) {
+
+  if (
+    currentSlide === totalSlides - 1 &&
+    direction === 1
+  ) {
+
+    currentSlide = 0;
+
+  } else {
+
+    currentSlide = Math.max(
+      0,
+      Math.min(
+        totalSlides - 1,
+        currentSlide + direction
+      )
+    );
+
+  }
+
+  updateSlide();
+
+}
+
+// Keyboard navigation
+
+document.addEventListener('keydown', function(event) {
+
+  if (event.key === 'ArrowRight') {
+    changeSlide(1);
+  }
+
+  if (event.key === 'ArrowLeft') {
+    changeSlide(-1);
+  }
+
+});
+
+// Floating hearts
+
+function createFloatingHeart() {
+
+  const heart = document.createElement('div');
+
+  heart.className = 'floating-heart';
+
+  heart.textContent =
+    Math.random() > 0.5 ? '♡' : '♥';
+
+  heart.style.left =
+    Math.random() * 100 + 'vw';
+
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + 'px';
+
+  const duration = 8 + Math.random() * 7;
+
+  heart.style.animationDuration =
+    duration + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, duration * 1000);
+
+}
+
+setInterval(createFloatingHeart, 1200);
+
+// Initialize website
+
+updateSlide();
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210e16">
+
+<title>It's Not The Same Without You | Muskaan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #190b11;
+  --wine: #5d2639;
+  --rose: #c17b87;
+  --cream: #fff0df;
+  --text: #f7e9df;
+  --muted: #ddc1bd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, #552337 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 85%, #3b192a 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Background atmosphere */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg,
+      rgba(255,255,255,.025),
+      transparent 40%,
+      rgba(193,123,135,.04));
+  z-index: 0;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  color: #d58a9a;
+  opacity: .4;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Main layout */
+
+.container {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  width: 100%;
+  max-width: 620px;
+  min-height: 680px;
+  background:
+    linear-gradient(145deg,
+      rgba(91,37,56,.94),
+      rgba(36,16,26,.97));
+  border: 1px solid rgba(222,160,167,.25);
+  border-radius: 24px;
+  padding: 48px 42px 30px;
+  box-shadow:
+    0 25px 90px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.07);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative glow */
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(193,123,135,.09);
+  filter: blur(65px);
+  top: -120px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(193,123,135,.06);
+  filter: blur(60px);
+  bottom: -100px;
+  left: -90px;
+  pointer-events: none;
+}
+
+/* Progress */
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,.12);
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 12.5%;
+  background: linear-gradient(90deg,#b36c7d,#f0b5b7);
+  transition: width .5s ease;
+}
+
+/* Slides */
+
+.slides-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn .65s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typography */
+
+.eyebrow {
+  color: #e3a5aa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 65px);
+  line-height: 1.13;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: clamp(31px, 6vw, 43px);
+  line-height: 1.25;
+  margin-bottom: 25px;
+}
+
+h1 em, h2 em {
+  color: #e4a0a8;
+  font-weight: 500;
+}
+
+p {
+  color: #f0deda;
+  font-size: 15px;
+  line-height: 2;
+  max-width: 455px;
+  margin: 0 auto 17px;
+}
+
+.accent {
+  color: #f0b0b6;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.script {
+  font-family: 'Caveat', cursive;
+  color: #e6a0aa;
+  font-size: 30px;
+  margin-top: 25px;
+}
+
+.ornament {
+  color: #d88d9a;
+  font-size: 36px;
+  margin-bottom: 23px;
+}
+
+.small-note {
+  color: #d5aaa9;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+/* Final slide */
+
+.big-heart {
+  font-size: 58px;
+  margin-bottom: 24px;
+  animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.12); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+}
+
+/* Navigation */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 35px;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  background: #a95368;
+  color: white;
+  padding: 13px 20px;
+  min-width: 120px;
+  border-radius: 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,.13);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-btn:hover {
+  background: #c47483;
+  transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.counter {
+  color: #e5b8b7;
+  font-size: 11px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  transition: .3s;
+}
+
+.dot.active {
+  background: #e5a0aa;
+  transform: scale(1.5);
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  color: #c89a9e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile */
+
+@media(max-width: 500px) {
+  .container {
+    padding: 13px;
+    align-items: center;
+  }
+
+  .card {
+    min-height: 690px;
+    padding: 45px 23px 25px;
+    border-radius: 20px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .nav-btn {
+    min-width: 102px;
+    padding: 12px 12px;
+    font-size: 11px;
+  }
+
+  .navigation {
+    gap: 5px;
+  }
+
+  .footer {
+    font-size: 9px;
+  }
+}
+
+@media(max-height: 720px) {
+  .container {
+    align-items: flex-start;
+  }
+
+  .card {
+    min-height: 650px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient"></div>
+
+<main class="container">
+
+  <div class="card">
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="slides-area">
+
+      <!-- SLIDE 1 -->
+      <section class="slide active">
+
+        <div class="eyebrow">A letter I wish I could say aloud</div>
+
+        <div class="ornament">♡</div>
+
+        <h1>It's not the same<br><em>without you.</em></h1>
+
+        <p>
+          Muskaan, I don't really know where to begin.
+          There are so many things I've wanted to tell you,
+          so many thoughts I've kept to myself.
+        </p>
+
+        <p>
+          But if there's one thing I want you to understand,
+          it's that your absence has made me realise
+          just how much your presence means to me.
+        </p>
+
+        <div class="script">This one's from my heart. ♡</div>
+
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide">
+
+        <div class="eyebrow">Twenty days of silence</div>
+
+        <div class="ornament">✧</div>
+
+        <h2>Everything feels a little <em>different.</em></h2>
+
+        <p>
+          It's strange how someone can become such a
+          natural part of your everyday life, and then
+          suddenly, there's this silence.
+        </p>
+
+        <p>
+          Twenty days without properly talking to you.
+          Twenty days of wanting to tell you things
+          and not knowing whether I should.
+        </p>
+
+        <p>
+          I never imagined that a silence between us
+          could feel this heavy.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide">
+
+        <div class="eyebrow">The little things</div>
+
+        <div class="ornament">♡</div>
+
+        <h2>I miss the things I once took for <em>granted.</em></h2>
+
+        <p>
+          I miss your messages, our random conversations,
+          the silly things we'd talk about, and those
+          moments when even an ordinary day felt special
+          simply because you were part of it.
+        </p>
+
+        <p>
+          I miss having you as the person I naturally
+          wanted to share everything with.
+        </p>
+
+        <p>
+          It's funny how the smallest things can become
+          the biggest things when they're missing.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide">
+
+        <div class="eyebrow">Something I've realised</div>
+
+        <div class="ornament">✧</div>
+
+        <h2>I don't just miss having a girlfriend. <em>I miss you.</em></h2>
+
+        <p>
+          I miss Muskaan. Your personality, your presence,
+          your way of making ordinary moments feel different.
+        </p>
+
+        <p>
+          I don't just miss having someone to talk to.
+          I miss the particular person I wanted to talk to.
+        </p>
+
+        <p>
+          And that's something I don't think I can
+          explain with a simple "I miss you."
+        </p>
+
+        <div class="script">It's you I've been missing. ♡</div>
+
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide">
+
+        <div class="eyebrow">If I could turn back time</div>
+
+        <div class="ornament">♡</div>
+
+        <h2>I wish I had understood things <em>sooner.</em></h2>
+
+        <p>
+          I keep thinking about the things I could have
+          handled differently, the moments when I should
+          have been more mature, and the times when I
+          should have understood you better.
+        </p>
+
+        <p>
+          I wish I hadn't allowed repeated issues
+          to create this distance between us.
+        </p>
+
+        <p>
+          I can't change what happened, but I don't want
+          to keep repeating the same mistakes either.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section class="slide">
+
+        <div class="eyebrow">I'm not going to pretend otherwise</div>
+
+        <div class="ornament">✧</div>
+
+        <h2>I still <em>want you.</em></h2>
+
+        <p>
+          I want you back in my life, Muskaan.
+          Not because I'm uncomfortable with being alone,
+          but because I genuinely want to share my life
+          with you.
+        </p>
+
+        <p>
+          I still want our conversations, our little moments,
+          our laughter, our plans and all those ordinary
+          things that made us feel like us.
+        </p>
+
+        <p>
+          I haven't stopped caring about what we have.
+          And I haven't stopped hoping for us.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 7 -->
+      <section class="slide">
+
+        <div class="eyebrow">What I hope for</div>
+
+        <div class="ornament">♡</div>
+
+        <h2>I'd love another chance at <em>us.</em></h2>
+
+        <p>
+          I don't want to simply go back to how things were.
+          I want us to build something better than before.
+        </p>
+
+        <p>
+          More understanding. More patience.
+          More maturity. More effort from my side.
+        </p>
+
+        <p>
+          I want to show you through my actions that
+          the things I've realised aren't just temporary
+          feelings brought on by missing you.
+        </p>
+
+        <p>
+          I know rebuilding things takes two people,
+          and I respect your feelings and your pace.
+        </p>
+
+      </section>
+
+      <!-- SLIDE 8 -->
+      <section class="slide">
+
+        <div class="eyebrow">If there's still a little room for me</div>
+
+        <div class="big-heart">❤️</div>
+
+        <h2>I want you back, <em>Muskaan.</em></h2>
+
+        <p>
+          I miss you more than I can properly put into words.
+          I miss us, and I miss the connection we shared.
+        </p>
+
+        <p>
+          I'm sorry for the part I played in bringing
+          us here. I wish things had been different.
+        </p>
+
+        <p>
+          But if your heart still has room for me,
+          I'd genuinely love for us to find our way
+          back to each other.
+        </p>
+
+        <p class="accent">
+          I want you back, and I hope we can start again.
+        </p>
+
+        <div class="script">
+          Not a perfect beginning. Just a sincere one. ♡
+        </div>
+
+        <div class="small-note">
+          WITH LOVE, HUZ AIF
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- NAVIGATION: ALWAYS VISIBLE -->
+    <div class="dots" id="dots"></div>
+
+    <div class="navigation">
+
+      <button class="nav-btn" id="prev" onclick="changeSlide(-1)">
+        ← Previous
+      </button>
+
+      <span class="counter" id="counter">01 / 08</span>
+
+      <button class="nav-btn" id="next" onclick="changeSlide(1)">
+        Continue →
+      </button>
+
+    </div>
+
+    <div class="footer">
+      A LITTLE PIECE OF MY HEART · FOR MUSKAAN
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+const previousButton = document.getElementById('prev');
+const nextButton = document.getElementById('next');
+const dotsContainer = document.getElementById('dots');
+
+// Generate slide indicators
+
+for (let i = 0; i < totalSlides; i++) {
+
+  const dot = document.createElement('span');
+
+  dot.className = 'dot';
+
+  dotsContainer.appendChild(dot);
+
+}
+
+// Display current slide
+
+function updateSlide() {
+
+  slides.forEach((slide, index) => {
+
+    slide.classList.toggle(
+      'active',
+      index === currentSlide
+    );
+
+  });
+
+  [...dotsContainer.children].forEach((dot, index) => {
+
+    dot.classList.toggle(
+      'active',
+      index === currentSlide
+    );
+
+  });
+
+  progress.style.width =
+    ((currentSlide + 1) / totalSlides * 100) + '%';
+
+  counter.textContent =
+    String(currentSlide + 1).padStart(2, '0') +
+    ' / ' +
+    String(totalSlides).padStart(2, '0');
+
+  previousButton.disabled = currentSlide === 0;
+
+  nextButton.textContent =
+    currentSlide === totalSlides - 1
+      ? 'Read again ↺'
+      : 'Continue →';
+
+}
+
+// Navigate between slides
+
+function changeSlide(direction) {
+
+  if (
+    currentSlide === totalSlides - 1 &&
+    direction === 1
+  ) {
+
+    currentSlide = 0;
+
+  } else {
+
+    currentSlide = Math.max(
+      0,
+      Math.min(
+        totalSlides - 1,
+        currentSlide + direction
+      )
+    );
+
+  }
+
+  updateSlide();
+
+}
+
+// Keyboard navigation
+
+document.addEventListener('keydown', function(event) {
+
+  if (event.key === 'ArrowRight') {
+    changeSlide(1);
+  }
+
+  if (event.key === 'ArrowLeft') {
+    changeSlide(-1);
+  }
+
+});
+
+// Floating hearts
+
+function createFloatingHeart() {
+
+  const heart = document.createElement('div');
+
+  heart.className = 'floating-heart';
+
+  heart.textContent =
+    Math.random() > 0.5 ? '♡' : '♥';
+
+  heart.style.left =
+    Math.random() * 100 + 'vw';
+
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + 'px';
+
+  const duration = 8 + Math.random() * 7;
+
+  heart.style.animationDuration =
+    duration + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, duration * 1000);
+
+}
+
+setInterval(createFloatingHeart, 1200);
+
+// Initialize website
+
+updateSlide();
+
+</script>
+
+</body>
+</html>
